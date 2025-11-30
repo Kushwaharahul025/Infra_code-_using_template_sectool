@@ -1,47 +1,58 @@
 trigger:
- branches:
-   include:
-     - main
-     - feature/*
-
+  branches:
+    include:
+      - main
+      - feature/*
 
 pool:
- name: Default
-
+  name: Default
 
 stages:
-  - stage: "terraform"
-    displayName: " terrafporm install"
-    jobs:
-      - job: "install"
-        displayName: " terraform install"
-        steps:
-        - task: TerraformInstaller@1
-          inputs:
-            terraformVersion: 'latest'
-      - job: "init"
-        displayName: "terraform init"
-        dependsOn: "install"
-        steps:
-        - task: TerraformTask@5
-          inputs:
-            provider: 'azurerm'
-            command: 'init'
-            workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
-            backendServiceArm: '3tierapp'
-            backendAzureRmStorageAccountName: 'rahulstg5'
-            backendAzureRmContainerName: 'hello'
-            backendAzureRmKey: 'sonar.terraform.tfstate'
-          
-      - job: 
-        displayName: "terraform plan"
-        dependsOn: "init"
-        steps:
-        - task: TerraformTask@5
-          inputs:
-            provider: 'azurerm'
-            command: 'plan'
-            workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
-            environmentServiceNameAzureRM: '3tierapp'
+- stage: terraform
+  displayName: "Terraform Pipeline"
+  jobs:
 
-          
+  # ---------------- JOB 1 : Install Terraform ----------------
+  - job: install
+    displayName: "Terraform Install"
+    steps:
+    - task: TerraformInstaller@1
+      inputs:
+        terraformVersion: 'latest'
+
+
+  # ---------------- JOB 2 : Terraform Init ----------------
+  - job: init
+    displayName: "Terraform Init"
+    dependsOn: install
+    steps:
+    - task: TerraformInstaller@1
+      inputs:
+        terraformVersion: 'latest'   # MUST INSTALL AGAIN - New agent
+
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'init'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
+        backendServiceArm: '3tierapp'
+        backendAzureRmStorageAccountName: 'rahulstg5'
+        backendAzureRmContainerName: 'hello'
+        backendAzureRmKey: 'sonar.terraform.tfstate'
+
+
+  # ---------------- JOB 3 : Terraform Plan ----------------
+  - job: plan
+    displayName: "Terraform Plan"
+    dependsOn: init
+    steps:
+    - task: TerraformInstaller@1
+      inputs:
+        terraformVersion: 'latest'  # Install again (new agent)
+
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'plan'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
+        environmentServiceNameAzureRM: '3tierapp'
