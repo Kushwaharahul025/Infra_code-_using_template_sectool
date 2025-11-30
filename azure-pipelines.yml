@@ -1,0 +1,45 @@
+trigger:
+ branches:
+   include:
+     - main
+     - feature/*
+
+
+pool:
+ name: Default
+
+
+stages:
+  - stage: "terraforminstall"
+    displayName: " terrafporm install"
+    jobs:
+      - job: 
+        displayName: " terraform install"
+        steps:
+        - task: TerraformInstaller@1
+          inputs:
+            terraformVersion: 'latest'
+      - job: "init"
+        displayName: "terraform init"
+        steps:
+        - task: TerraformTask@5
+          inputs:
+            provider: 'azurerm'
+            command: 'init'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
+            backendServiceArm: '3tierapp'
+            backendAzureRmStorageAccountName: 'rahulstg5'
+            backendAzureRmContainerName: 'hello'
+            backendAzureRmKey: 'sonar.terraform.tfstate'
+          
+      - job: 
+        displayName: "terraform plan"
+        steps:
+        - task: TerraformTask@5
+          inputs:
+            provider: 'azurerm'
+            command: 'plan'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
+            environmentServiceNameAzureRM: '3tierapp'
+
+          
