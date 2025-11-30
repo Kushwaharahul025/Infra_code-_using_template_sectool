@@ -49,6 +49,15 @@ stages:
     - task: TerraformInstaller@1
       inputs:
         terraformVersion: 'latest'  # Install again (new agent)
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'init'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
+        backendServiceArm: '3tierapp'
+        backendAzureRmStorageAccountName: 'rahulstg5'
+        backendAzureRmContainerName: 'hello'
+        backendAzureRmKey: 'sonar.terraform.tfstate'
 
     - task: TerraformTask@5
       inputs:
