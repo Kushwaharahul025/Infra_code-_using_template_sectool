@@ -18,26 +18,29 @@ stages:
     displayName: "TFLint + Tfsec Scan"
     steps:
 
+      # ---- TFLint ----
       - script: |
           curl -s https://raw.githubusercontent.com/terraform-linters/tflint/master/install_linux.sh | bash
           tflint --version
           tflint --chdir=$(System.DefaultWorkingDirectory)/Enviornmnets/Dev
         displayName: "Run TFLint"
 
+      # ---- tfsec ----
       - script: |
           curl -s https://get.tfsec.dev | bash
+          sudo mv ./tfsec /usr/local/bin/tfsec
+          sudo chmod +x /usr/local/bin/tfsec
           tfsec --version
           tfsec $(System.DefaultWorkingDirectory)/Enviornmnets/Dev --out tfsec-report.txt
         displayName: "Run tfsec security scanning"
 
+      # ---- Upload Report ----
       - task: PublishBuildArtifacts@1
         inputs:
           PathtoPublish: 'tfsec-report.txt'
           ArtifactName: 'SecurityReport'
           publishLocation: 'Container'
         displayName: "Upload tfsec report"
-
-
 
   # ---------------- JOB 2 : Install Terraform ----------------
   - job: install
@@ -47,7 +50,6 @@ stages:
       - task: TerraformInstaller@1
         inputs:
           terraformVersion: 'latest'
-
 
   # ---------------- JOB 3 : Terraform Init ----------------
   - job: init
@@ -67,7 +69,6 @@ stages:
           backendAzureRmStorageAccountName: 'rahulstg5'
           backendAzureRmContainerName: 'hello'
           backendAzureRmKey: 'sonar.terraform.tfstate'
-
 
   # ---------------- JOB 4 : Terraform Plan ----------------
   - job: plan
