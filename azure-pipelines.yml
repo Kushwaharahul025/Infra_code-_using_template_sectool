@@ -8,27 +8,54 @@ pool:
   name: Default
 
 stages:
+
 - stage: terraform
   displayName: "Terraform Pipeline"
   jobs:
 
-  # ---------------- JOB 1 : Install Terraform ----------------
+  # ---------------- JOB 1 : Lint & Security Scan ----------------
+  - job: lint
+    displayName: "TFLint + Tfsec Scan"
+    steps:
+      - script: |
+          curl -s https://raw.githubusercontent.com/terraform-linters/tflint/master/install_linux.sh | bash
+          tflint --version
+          tflint $(System.DefaultWorkingDirectory)/Enviornmnets/Dev
+        displayName: "Run TFLint"
+
+      - script: |
+          curl -s https://get.tfsec.dev | bash
+          tfsec --version
+          tfsec $(System.DefaultWorkingDirectory)/Enviornmnets/Dev --out tfsec-report.txt
+        displayName: "Run tfsec security scanning"
+
+      - task: PublishBuildArtifacts@1
+        inputs:
+          PathtoPublish: 'tfsec-report.txt'
+          ArtifactName: 'SecurityReport'
+          publishLocation: 'Container'
+        displayName: "Upload tfsec report"
+
+
+
+  # ---------------- JOB 2 : Install Terraform ----------------
   - job: install
     displayName: "Terraform Install"
+    dependsOn: lint
     steps:
     - task: TerraformInstaller@1
       inputs:
         terraformVersion: 'latest'
 
 
-  # ---------------- JOB 2 : Terraform Init ----------------
+  # ---------------- JOB 3 : Terraform Init ----------------
   - job: init
     displayName: "Terraform Init"
     dependsOn: install
     steps:
     - task: TerraformInstaller@1
       inputs:
-        terraformVersion: 'latest'   # MUST INSTALL AGAIN - New agent
+        terraformVersion: 'latest'
 
     - task: TerraformTask@5
       inputs:
@@ -41,23 +68,14 @@ stages:
         backendAzureRmKey: 'sonar.terraform.tfstate'
 
 
-  # ---------------- JOB 3 : Terraform Plan ----------------
+  # ---------------- JOB 4 : Terraform Plan ----------------
   - job: plan
     displayName: "Terraform Plan"
     dependsOn: init
     steps:
     - task: TerraformInstaller@1
       inputs:
-        terraformVersion: 'latest'  # Install again (new agent)
-    - task: TerraformTask@5
-      inputs:
-        provider: 'azurerm'
-        command: 'init'
-        workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
-        backendServiceArm: '3tierapp'
-        backendAzureRmStorageAccountName: 'rahulstg5'
-        backendAzureRmContainerName: 'hello'
-        backendAzureRmKey: 'sonar.terraform.tfstate'
+        terraformVersion: 'latest'
 
     - task: TerraformTask@5
       inputs:
