@@ -75,7 +75,7 @@ stages:
           backendServiceArm: '3tierapp'
           backendAzureRmStorageAccountName: 'rahulstg5'
           backendAzureRmContainerName: 'hello'
-          backendAzureRmKey: 'sonar.terraform.tfstate'
+          backendAzureRmKey: 'sonar2.terraform.tfstate'
 
   # ---------------- JOB 4 : Terraform Plan ----------------
   - job: plan
