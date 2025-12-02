@@ -12,7 +12,7 @@ terraform {
     resource_group_name  = "aks_rg"
     storage_account_name = "rahulstg5"
     container_name       = "hello"
-    key                  = "sonar1.terraform.tfstate"
+    key                  = "sonar2.terraform.tfstate"
   }
 }
 
