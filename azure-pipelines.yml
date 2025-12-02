@@ -17,10 +17,11 @@ stages:
   - job: lint
     displayName: "TFLint + Tfsec Scan"
     steps:
+
       - script: |
           curl -s https://raw.githubusercontent.com/terraform-linters/tflint/master/install_linux.sh | bash
           tflint --version
-          tflint $(System.DefaultWorkingDirectory)/Enviornmnets/Dev
+          tflint --chdir=$(System.DefaultWorkingDirectory)/Enviornmnets/Dev
         displayName: "Run TFLint"
 
       - script: |
@@ -43,9 +44,9 @@ stages:
     displayName: "Terraform Install"
     dependsOn: lint
     steps:
-    - task: TerraformInstaller@1
-      inputs:
-        terraformVersion: 'latest'
+      - task: TerraformInstaller@1
+        inputs:
+          terraformVersion: 'latest'
 
 
   # ---------------- JOB 3 : Terraform Init ----------------
@@ -53,19 +54,19 @@ stages:
     displayName: "Terraform Init"
     dependsOn: install
     steps:
-    - task: TerraformInstaller@1
-      inputs:
-        terraformVersion: 'latest'
+      - task: TerraformInstaller@1
+        inputs:
+          terraformVersion: 'latest'
 
-    - task: TerraformTask@5
-      inputs:
-        provider: 'azurerm'
-        command: 'init'
-        workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
-        backendServiceArm: '3tierapp'
-        backendAzureRmStorageAccountName: 'rahulstg5'
-        backendAzureRmContainerName: 'hello'
-        backendAzureRmKey: 'sonar.terraform.tfstate'
+      - task: TerraformTask@5
+        inputs:
+          provider: 'azurerm'
+          command: 'init'
+          workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
+          backendServiceArm: '3tierapp'
+          backendAzureRmStorageAccountName: 'rahulstg5'
+          backendAzureRmContainerName: 'hello'
+          backendAzureRmKey: 'sonar.terraform.tfstate'
 
 
   # ---------------- JOB 4 : Terraform Plan ----------------
@@ -73,13 +74,13 @@ stages:
     displayName: "Terraform Plan"
     dependsOn: init
     steps:
-    - task: TerraformInstaller@1
-      inputs:
-        terraformVersion: 'latest'
+      - task: TerraformInstaller@1
+        inputs:
+          terraformVersion: 'latest'
 
-    - task: TerraformTask@5
-      inputs:
-        provider: 'azurerm'
-        command: 'plan'
-        workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
-        environmentServiceNameAzureRM: '3tierapp'
+      - task: TerraformTask@5
+        inputs:
+          provider: 'azurerm'
+          command: 'plan'
+          workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
+          environmentServiceNameAzureRM: '3tierapp'
