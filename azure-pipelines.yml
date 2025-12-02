@@ -26,13 +26,20 @@ stages:
         displayName: "Run TFLint"
 
       # ---- tfsec ----
+   
       - script: |
-          curl -s https://get.tfsec.dev | bash
-          sudo mv ./tfsec /usr/local/bin/tfsec
+          echo "Downloading tfsec..."
+          wget -q https://github.com/aquasecurity/tfsec/releases/latest/download/tfsec-linux-amd64
+
+          echo "Installing tfsec..."
+          sudo mv tfsec-linux-amd64 /usr/local/bin/tfsec
           sudo chmod +x /usr/local/bin/tfsec
+
+          echo "Running tfsec..."
           tfsec --version
           tfsec $(System.DefaultWorkingDirectory)/Enviornmnets/Dev --out tfsec-report.txt
         displayName: "Run tfsec security scanning"
+
 
       # ---- Upload Report ----
       - task: PublishBuildArtifacts@1
