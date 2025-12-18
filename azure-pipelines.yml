@@ -63,6 +63,9 @@ stages:
     dependsOn: install
     steps:
     - template: template/dev.yaml
+    - task: TerraformInstaller@1
+      inputs:
+        terraformVersion: 'latest'
 
       # - task: TerraformTask@5
       #   inputs:
@@ -81,6 +84,9 @@ stages:
     dependsOn: init
     steps:
     - template: template/dev.yaml
+    - task: TerraformInstaller@1
+      inputs:
+        terraformVersion: 'latest'
        
       # - task: TerraformTask@5
       #   inputs:
