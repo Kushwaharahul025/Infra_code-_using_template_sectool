@@ -1,6 +1,6 @@
 rgs = {
     rg1 = {
-        name = "infra_sonar1"
+        name = "infra_sonar"
         location = "west Europe"
         tags = {
             "Environment" = "dev"
@@ -37,9 +37,9 @@ dev_acr = {
 dev_aks = {
     aks1 = {
 
-  aks_name   = "devaks-sonar1"
+  aks_name   = "devaks-sonar"
   location   = "West Europe"
-  resource_group_name   = "infra_sonar1"
+  resource_group_name   = "infra_sonar"
   dns_prefix = "aks-dev-todoapp"
   default_node_pool =  {
     worker = {
@@ -56,9 +56,9 @@ dev_aks = {
 
 dev_key_vault = {
     key1 = {
-         key_name = "tinku-key-dev6-sonar1"
+         key_name = "tinku-key-dev6-sonar"
   location    = "west Europe"
-  resource_group_name = "infra_sonar1"
+  resource_group_name = "infra_sonar"
     }
 }
 
