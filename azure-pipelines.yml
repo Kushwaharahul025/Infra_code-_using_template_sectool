@@ -93,3 +93,22 @@ stages:
           command: 'plan'
           workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
           environmentServiceNameAzureRM: '3tierapp'
+
+    # ---------------- JOB 5 : Terraform Apply ----------------
+  - job: apply
+    displayName: "Terraform Apply"
+    dependsOn: plan
+    condition: succeeded()   # plan successful ho tabhi apply chale
+    steps:
+      - task: TerraformInstaller@1
+        inputs:
+          terraformVersion: 'latest'
+
+      - task: TerraformTask@5
+        inputs:
+          provider: 'azurerm'
+          command: 'apply'
+          workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
+          environmentServiceNameAzureRM: '3tierapp'
+          commandOptions: '-auto-approve'
+
