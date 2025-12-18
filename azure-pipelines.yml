@@ -62,11 +62,10 @@ stages:
     displayName: "Terraform Init"
     dependsOn: install
     steps:
-    - template: template/dev.yaml
     - task: TerraformInstaller@1
       inputs:
         terraformVersion: 'latest'
-
+    - template: template/dev.yaml
       # - task: TerraformTask@5
       #   inputs:
       #     provider: 'azurerm'
@@ -83,11 +82,10 @@ stages:
     displayName: "Terraform Plan"
     dependsOn: init
     steps:
-    - template: template/dev.yaml
     - task: TerraformInstaller@1
       inputs:
         terraformVersion: 'latest'
-       
+    - template: template/dev.yaml
       # - task: TerraformTask@5
       #   inputs:
       #     provider: 'azurerm'
