@@ -1,0 +1,10 @@
+- task: TerraformTask@5
+        inputs:
+          provider: 'azurerm'
+          command: 'init'
+          workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
+          commandOptions: '-reconfigure'
+          backendServiceArm: 'rohan12'
+          backendAzureRmStorageAccountName: 'rahulstg'
+          backendAzureRmContainerName: 'hello'
+          backendAzureRmKey: 'new.terraform.tfstate'
