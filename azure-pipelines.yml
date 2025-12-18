@@ -103,7 +103,6 @@ stages:
           provider: 'azurerm'
           command: 'plan'
           workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
-          commandOptions: '-reconfigure'
           environmentServiceNameAzureRM: 'rohan12'
 
     # ---------------- JOB 5 : Terraform Apply ----------------
