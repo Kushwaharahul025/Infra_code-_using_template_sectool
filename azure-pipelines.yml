@@ -80,27 +80,25 @@ stages:
     displayName: "Terraform Plan"
     dependsOn: init
     steps:
-      - task: TerraformInstaller@1
-        inputs:
-          terraformVersion: 'latest'
+    - template: template/dev.yaml
        
-      - task: TerraformTask@5
-        inputs:
-          provider: 'azurerm'
-          command: 'init'
-          workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
-          backendServiceArm: 'rohan12'
-          backendAzureRmStorageAccountName: 'rahulstg'
-          backendAzureRmContainerName: 'hello'
-          backendAzureRmKey: 'new.terraform.tfstate'
-          commandOptions: '-reconfigure'
+      # - task: TerraformTask@5
+      #   inputs:
+      #     provider: 'azurerm'
+      #     command: 'init'
+      #     workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
+      #     backendServiceArm: 'rohan12'
+      #     backendAzureRmStorageAccountName: 'rahulstg'
+      #     backendAzureRmContainerName: 'hello'
+      #     backendAzureRmKey: 'new.terraform.tfstate'
+      #     commandOptions: '-reconfigure'
 
-      - task: TerraformTask@5
-        inputs:
-          provider: 'azurerm'
-          command: 'plan'
-          workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
-          environmentServiceNameAzureRM: 'rohan12'
+    - task: TerraformTask@5
+      inputs:
+        provider: 'azurerm'
+        command: 'plan'
+        workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
+        environmentServiceNameAzureRM: 'rohan12'
 
     # ---------------- JOB 5 : Terraform Apply ----------------
   - job: apply
