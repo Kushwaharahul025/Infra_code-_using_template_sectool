@@ -9,14 +9,14 @@ terraform {
   }
 
   backend "azurerm" {
-    resource_group_name  = "aks_rg"
-    storage_account_name = "rahulstg5"
+    resource_group_name  = "rahulrg"
+    storage_account_name = "rahulstg"
     container_name       = "hello"
-    key                  = "sonar2.terraform.tfstate"
+    key                  = "new.terraform.tfstate"
   }
 }
 
 provider "azurerm" {
   features {}
-  subscription_id = "5dee59ab-4bc8-478e-95ed-f37ed6e49308"
+  subscription_id = "a201d6ce-420d-42ed-93d7-34c69de03add"
 }
