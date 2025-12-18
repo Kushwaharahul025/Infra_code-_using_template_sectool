@@ -86,6 +86,17 @@ stages:
       - task: TerraformInstaller@1
         inputs:
           terraformVersion: 'latest'
+       
+      - task: TerraformTask@5
+        inputs:
+          provider: 'azurerm'
+          command: 'init'
+          workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
+          backendServiceArm: 'rohan12'
+          backendAzureRmStorageAccountName: 'rahulstg'
+          backendAzureRmContainerName: 'hello'
+          backendAzureRmKey: 'new.terraform.tfstate'
+          commandOptions: '-reconfigure'
 
       - task: TerraformTask@5
         inputs:
