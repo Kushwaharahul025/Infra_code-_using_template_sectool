@@ -72,6 +72,7 @@ stages:
           provider: 'azurerm'
           command: 'init'
           workingDirectory: '$(System.DefaultWorkingDirectory)/Enviornmnets/Dev'
+          commandOptions: '-reconfigure'
           backendServiceArm: 'rohan12'
           backendAzureRmStorageAccountName: 'rahulstg'
           backendAzureRmContainerName: 'hello'
